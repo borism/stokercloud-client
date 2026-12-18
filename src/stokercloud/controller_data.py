@@ -104,6 +104,20 @@ class ControllerData:
         return value_or_none(self.get_sub_item('boilerdata', '5'), Unit.KWH)
 
     @property
+    def boiler_power_percent(self):
+        """Current output as a percentage of full power (lng_boil_4)."""
+        return value_or_none(self.get_sub_item('boilerdata', '4'), Unit.PERCENT)
+
+    @property
+    def flame_light(self):
+        """Photo sensor reading (lng_boil_6). The payload gives it no unit.
+
+        Only seen at 0 or 100, so it shows flame presence, not combustion
+        quality.
+        """
+        return value_or_none(self.get_sub_item('boilerdata', '6'), None)
+
+    @property
     def state(self):
         return STATE_BY_VALUE.get(self.data['miscdata']['state']['value'])
 

@@ -438,3 +438,23 @@ def test_chart_values_takes_latest_point():
 
     values = client.chart_values()
     assert values == {"drift_exttemp": 13.7, "drift_kedel_temp": 18.7}
+
+
+def test_power_percent_and_flame_light():
+    data = {
+        "boilerdata": [
+            {"id": "4", "value": "21", "unit": "LNG_PERCENT", "name": "lng_boil_4"},
+            {"id": "6", "value": "100", "unit": "", "name": "lng_boil_6"},
+        ],
+        "notconnected": 0,
+    }
+    cd = ControllerData(data)
+    assert cd.boiler_power_percent == Value("21", Unit.PERCENT)
+    assert cd.flame_light == Value("100", None)
+
+    # null value and missing entries read as absent
+    data["boilerdata"][0]["value"] = None
+    del data["boilerdata"][1]
+    cd = ControllerData(data)
+    assert cd.boiler_power_percent is None
+    assert cd.flame_light is None
